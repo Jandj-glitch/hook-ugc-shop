@@ -7,7 +7,7 @@ Free single-file web tool for shops: enter a product → get 10 three-second UGC
 - Original code written for this project. No third-party code copied; hook/script structures are generic marketing patterns.
 
 ## Want the video made for you?
-- AI product video / UGC trial: **$5 per video**
+- AI product video / UGC trial (longer than 8s): **$4 per video**
 - Banner / price-board design: **$5** · 5 designs: **$10**
 - X: https://x.com/Johnsonjaebamy · YouTube: https://www.youtube.com/@chibitinhbo
 - All free shop tools: https://jandj-glitch.github.io/chibi-shop-studio/
