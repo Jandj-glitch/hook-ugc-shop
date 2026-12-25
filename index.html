@@ -1,0 +1,42 @@
+<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hook UGC Shop — 30 hook 3 giây cho video sản phẩm | Chibi Tỉnh Bơ</title>
+<style>body{font-family:system-ui,sans-serif;max-width:860px;margin:24px auto;padding:0 16px;line-height:1.5}input,select,button,textarea{font:inherit;padding:10px;margin:4px 0;width:100%;box-sizing:border-box}button{background:#111;color:#fff;border:0;border-radius:10px;cursor:pointer}.card{border:1px solid #ddd;border-radius:14px;padding:16px;margin:12px 0}small{color:#555}</style></head>
+<body><h1>🎬 Hook UGC Shop</h1><p>Nhập sản phẩm → nhận hook 3 giây đầu, kịch bản 15 giây, caption + prompt video AI. Miễn phí, chạy ngay trên trình duyệt, không gửi dữ liệu đi đâu.</p>
+<label>Tên sản phẩm<input id="p" placeholder="VD: serum vitamin C, giày chạy bộ, nồi chiên không dầu"></label>
+<label>Ngành<select id="c"><option>làm đẹp</option><option>thời trang</option><option>đồ gia dụng</option><option>ăn uống</option><option>công nghệ</option><option>thú cưng</option></select></label>
+<label>Nỗi đau khách hàng<input id="pain" placeholder="VD: da xỉn màu, nấu ăn lâu, giày nhanh hỏng"></label>
+<label>Giá / ưu đãi<input id="price" placeholder="VD: 199k, giảm 40% hôm nay"></label>
+<button onclick="gen()">Tạo hook + kịch bản</button>
+<div id="out"></div>
+<div class="card"><b>Muốn mình làm luôn video?</b><br>Video sản phẩm AI / UGC thử nghiệm chỉ <b>$5/video</b> · Thiết kế banner $5 · 5 thiết kế $10.<br>
+<a href="https://x.com/Johnsonjaebamy">Nhắn X @Johnsonjaebamy</a> · <a href="https://www.youtube.com/@chibitinhbo">YouTube Chibi Tỉnh Bơ</a> · <a href="https://jandj-glitch.github.io/chibi-shop-studio/">Tất cả tool miễn phí</a></div>
+<script>
+const hooks=[
+ p=>`Đừng mua ${p} trước khi xem 3 giây này.`,
+ p=>`Tôi đã thử ${p} 7 ngày — kết quả không như quảng cáo.`,
+ p=>`3 sai lầm khiến ${p} của bạn không hiệu quả.`,
+ p=>`POV: bạn tìm thấy ${p} đúng lúc đang cần nhất.`,
+ p=>`Người bán không muốn bạn biết điều này về ${p}.`,
+ p=>`Trước / sau khi dùng ${p} — nhìn khác hẳn.`,
+ p=>`Chỉ 15 giây để hiểu vì sao ${p} đang cháy hàng.`,
+ p=>`Nếu bạn đang gặp vấn đề này, ${p} sinh ra cho bạn.`,
+ p=>`Tôi không tin ${p} cho đến khi tự tay thử.`,
+ p=>`Đắt hay rẻ? Bóc giá thật của ${p} trong 15 giây.`];
+function esc(s){return s.replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]))}
+function gen(){
+ const p=document.getElementById('p').value.trim()||'sản phẩm này';
+ const c=document.getElementById('c').value;
+ const pain=document.getElementById('pain').value.trim()||'vấn đề mỗi ngày';
+ const price=document.getElementById('price').value.trim()||'ưu đãi hôm nay';
+ const hs=hooks.map((h,i)=>`${i+1}. ${h(p)}`).join('\n');
+ const script=`0-3s HOOK: ${hooks[1](p)}\n3-8s VẤN ĐỀ: Cận cảnh ${pain}, nhân vật chibi tỉnh bơ nhìn camera.\n8-12s GIẢI PHÁP: ${p} xuất hiện, dùng thật, before/after rõ ràng, giữ nguyên hình dáng/màu/logo sản phẩm.\n12-15s CTA: "${price} — link ở bio, hết hôm nay là hết." + giơ sản phẩm sát camera, freeze frame.`;
+ const prompt=`Vertical 9:16 UGC product video, deadpan chibi character holding ${p}, ${c} product, problem: ${pain}, before/after transformation, preserve exact product shape, color, label and logo, natural light, handheld phone look, no text, no watermark, loopable ending.`;
+ const caption=`${hooks[0](p)} 👀 ${price} #${c.replace(/\s/g,'')} #ugc #review #shoponline #chibitinhbo`;
+ document.getElementById('out').innerHTML=
+ `<div class="card"><h3>10 hook 3 giây</h3><textarea rows="10">${esc(hs)}</textarea></div>
+  <div class="card"><h3>Kịch bản 15 giây</h3><textarea rows="6">${esc(script)}</textarea></div>
+  <div class="card"><h3>Prompt video AI (tiếng Anh)</h3><textarea rows="4">${esc(prompt)}</textarea></div>
+  <div class="card"><h3>Caption</h3><textarea rows="3">${esc(caption)}</textarea><small>Copy dùng ngay cho TikTok / Reels / Shorts / Shopee Video.</small></div>`;
+}
+gen();
+</script></body></html>
